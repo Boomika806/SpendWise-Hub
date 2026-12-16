@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | SpendWise AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .account-page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 50px 30px 70px;
+        }
+
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .account-header-left .eyebrow {
+            color: #6c45ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .account-header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        .account-header p {
+            margin: 0;
+            color: #777;
+            font-size: 15px;
+        }
+
+        .account-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: #eefbf4;
+            color: #16834d;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #20a464;
+            border-radius: 50%;
+        }
+
+        .account-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .account-card {
+            background: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+        }
+
+        .account-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .account-card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .account-card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #f0ebff;
+            color: #6c45ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .account-card-header h2 {
+            margin: 0 0 3px;
+            font-size: 19px;
+        }
+
+        .account-card-header p {
+            margin: 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .profile-main {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .large-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #eee9ff, #ded4ff);
+            color: #6c45ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 6px;
+            font-size: 23px;
+        }
+
+        .profile-info p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: #f5f2ff;
+            color: #6c45ff;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .info-list {
+            margin-top: 22px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .connected {
+            color: #16834d;
+        }
+
+        .preference-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .preference-item:last-child {
+            border-bottom: none;
+        }
+
+        .preference-info strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .preference-info span {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .toggle {
+            width: 44px;
+            height: 24px;
+            border-radius: 20px;
+            background: #6c45ff;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle::after {
+            content: "";
+            width: 18px;
+            height: 18px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            right: 3px;
+            top: 3px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .application-box {
+            background: #f8f8fb;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .application-box .box-icon {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .application-box span {
+            display: block;
+            color: #888;
+            font-size: 11px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .application-box strong {
+            font-size: 14px;
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .dashboard-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #6c45ff;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .dashboard-button:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        @media (max-width: 850px) {
+
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-card.full-width {
+                grid-column: auto;
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .account-page {
+                padding: 35px 15px 50px;
+            }
+
+            .account-header {
+                display: block;
+            }
+
+            .account-status {
+                display: inline-flex;
+                margin-top: 18px;
+            }
+
+            .account-card {
+                padding: 20px;
+            }
+
+            .profile-main {
+                align-items: flex-start;
+            }
+
+            .large-avatar {
+                width: 65px;
+                height: 65px;
+                font-size: 25px;
+            }
+
+            .info-row {
+                display: block;
+            }
+
+            .info-value {
+                text-align: left;
+                margin-top: 5px;
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+            SpendWise <span>AI</span>
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Dashboard
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a href="analytics.html">
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="profile">
+
+            <div class="avatar" id="navAvatar">
+                B
+            </div>
+
+            <a class="active" href="account.html">
+                My Account
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ACCOUNT CONTENT -->
+
+    <main class="account-page">
+
+        <section class="account-header">
+
+            <div class="account-header-left">
+
+                <div class="eyebrow">
+                    ACCOUNT SETTINGS
+                </div>
+
+                <h1>
+                    My Account
+                </h1>
+
+                <p>
+                    Manage your profile and SpendWise AI preferences.
+                </p>
+
+            </div>
+
+            <div class="account-status">
+
+                <span class="status-dot"></span>
+
+                Account Active
+
+            </div>
+
+        </section>
+
+
+        <section class="account-grid">
+
+
+            <!-- PROFILE -->
+
+            <div class="account-card">
+
+                <div class="account-card-header">
+
+                    <div class="account-card-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Profile
+                        </h2>
+
+                        <p>
+                            Your personal information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-main">
+
+                    <div
+                        class="large-avatar"
+                        id="largeAvatar">
+                        B
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h2 id="profileName">
+                            Loading...
+                        </h2>
+
+                        <p>
+                            Personal Expense Analyzer
+                        </p>
+
+                        <span class="profile-badge">
+                            PERSONAL ACCOUNT
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-list">
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Name
+                        </span>
+
+                        <span
+                            class="info-value"
+                            id="nameValue">
+                            Loading...
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Email
+                        </span>
+
+                        <span
+                            class="info-value"
+                            id="emailValue">
+                            Loading...
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Account Type
+                        </span>
+
+                        <span class="info-value">
+                            Personal
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-row">
+
+                        <span class="info-label">
+                            Currency
+                        </span>
+
+                        <span class="info-value">
+                            Indian Rupee (₹)
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREFERENCES -->
+
+            <div class="account-card">
+
+                <div class="account-card-header">
+
+                    <div class="account-card-icon">
+                        ⚙
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Preferences
+                        </h2>
+
+                        <p>
+                            Application preferences
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="preference-item">
+
+                    <div class="preference-info">
+
+                        <strong>
+                            Expense Tracking
+                        </strong>
+
+                        <span>
+                            Automatically track your expenses
+                        </span>
+
+                    </div>
+
+                    <div class="toggle"></div>
+
+                </div>
+
+
+                <div class="preference-item">
+
+                    <div class="preference-info">
+
+                        <strong>
+                            AI Spending Insights
+                        </strong>
+
+                        <span>
+                            Analyze spending with Gemini AI
+                        </span>
+
+                    </div>
+
+                    <div class="toggle"></div>
+
+                </div>
+
+
+                <div class="preference-item">
+
+                    <div class="preference-info">
+
+                        <strong>
+                            Smart Recommendations
+                        </strong>
+
+                        <span>
+                            Receive personalized suggestions
+                        </span>
+
+                    </div>
+
+                    <div class="toggle"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION STATUS -->
+
+            <div class="account-card full-width">
+
+                <div class="account-card-header">
+
+                    <div class="account-card-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Application Status
+                        </h2>
+
+                        <p>
+                            SpendWise AI system information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="application-grid">
+
+                    <div class="application-box">
+
+                        <div class="box-icon">
+                            💻
+                        </div>
+
+                        <span>
+                            Application
+                        </span>
+
+                        <strong>
+                            SpendWise AI
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-box">
+
+                        <div class="box-icon">
+                            ☕
+                        </div>
+
+                        <span>
+                            Backend
+                        </span>
+
+                        <strong>
+                            Spring Boot
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-box">
+
+                        <div class="box-icon">
+                            🗄️
+                        </div>
+
+                        <span>
+                            Database
+                        </span>
+
+                        <strong class="connected">
+                            ● MySQL Connected
+                        </strong>
+
+                    </div>
+
+
+                    <div class="application-box">
+
+                        <div class="box-icon">
+                            ✨
+                        </div>
+
+                        <span>
+                            AI Engine
+                        </span>
+
+                        <strong>
+                            Gemini AI
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION -->
+
+        <div class="account-actions">
+
+            <a
+                href="index.html"
+                class="dashboard-button">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 SpendWise AI · Smart spending, better decisions.
+        </p>
+
+    </footer>
+
+
+    <!-- LOAD CURRENT USER -->
+
+    <script>
+
+        fetch("http://127.0.0.1:8080/api/auth/me", {
+            method: "GET",
+            credentials: "include"
+        })
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Not logged in");
+            }
+
+            return response.json();
+
+        })
+        .then(user => {
+
+            const firstLetter =
+                user.name.charAt(0).toUpperCase();
+
+            document.getElementById("navAvatar").textContent =
+                firstLetter;
+
+            document.getElementById("largeAvatar").textContent =
+                firstLetter;
+
+            document.getElementById("profileName").textContent =
+                user.name;
+
+            document.getElementById("nameValue").textContent =
+                user.name;
+
+            document.getElementById("emailValue").textContent =
+                user.email;
+
+        })
+        .catch(error => {
+
+            console.error(
+                "User loading error:",
+                error
+            );
+
+            window.location.href = "auth.html";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

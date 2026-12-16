@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise AI - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f7f5ff, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #6c4cff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .auth-section {
+            display: none;
+        }
+
+        .auth-section.active {
+            display: block;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 22px;
+            color: #222;
+            font-size: 22px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #6c4cff;
+            box-shadow: 0 0 0 3px rgba(108, 76, 255, 0.08);
+        }
+
+        .main-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #6c4cff;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        .main-button:hover {
+            background: #5939e8;
+        }
+
+        .message {
+            display: none;
+            padding: 11px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .links a {
+            color: #6c4cff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 22px 0;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .back-link a {
+            color: #6c4cff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .success-box {
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        .success-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .success-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 500px) {
+
+            .auth-container {
+                padding: 25px 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="auth-container">
+
+    <div class="logo">
+        SpendWise <span>AI</span>
+    </div>
+
+    <div class="subtitle">
+        Smart spending. Better decisions.
+    </div>
+
+
+    <!-- =========================================
+         LOGIN
+    ========================================== -->
+
+    <section id="loginSection"
+             class="auth-section active">
+
+        <h2>Welcome Back</h2>
+
+        <div id="loginMessage"
+             class="message">
+        </div>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="main-button">
+
+                Login
+
+            </button>
+
+        </form>
+
+
+        <div class="links">
+
+            <a onclick="showSection('forgotSection')">
+                Forgot Password?
+            </a>
+
+        </div>
+
+
+        <div class="divider">
+            Don't have an account?
+        </div>
+
+
+        <div class="links">
+
+            <a onclick="showSection('registerSection')">
+                Create an Account
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         REGISTER
+    ========================================== -->
+
+    <section id="registerSection"
+             class="auth-section">
+
+        <h2>Create Account</h2>
+
+        <div id="registerMessage"
+             class="message">
+        </div>
+
+        <form id="registerForm">
+
+            <div class="input-group">
+
+                <label>Name</label>
+
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Minimum 6 characters"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="main-button">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <div class="back-link">
+
+            Already have an account?
+
+            <a onclick="showSection('loginSection')">
+                Login
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FORGOT PASSWORD
+    ========================================== -->
+
+    <section id="forgotSection"
+             class="auth-section">
+
+        <h2>Forgot Password</h2>
+
+        <div id="forgotMessage"
+             class="message">
+        </div>
+
+        <p style="
+            text-align:center;
+            color:#777;
+            font-size:13px;
+            line-height:1.6;
+            margin-bottom:20px;
+        ">
+
+            Enter your registered email address.
+            We will send you a password reset link.
+
+        </p>
+
+
+        <form id="forgotForm">
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="main-button">
+
+                Send Reset Link
+
+            </button>
+
+        </form>
+
+
+        <div class="back-link">
+
+            <a onclick="showSection('loginSection')">
+                ← Back to Login
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         EMAIL SENT
+    ========================================== -->
+
+    <section id="emailSentSection"
+             class="auth-section">
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                📧
+            </div>
+
+            <h2>Check Your Email</h2>
+
+            <p>
+                If the email address is registered,
+                a password reset link has been sent.
+            </p>
+
+        </div>
+
+
+        <div class="back-link">
+
+            <a onclick="showSection('loginSection')">
+                ← Back to Login
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         RESET PASSWORD
+    ========================================== -->
+
+    <section id="resetSection"
+             class="auth-section">
+
+        <h2>Reset Password</h2>
+
+        <div id="resetMessage"
+             class="message">
+        </div>
+
+
+        <form id="resetForm">
+
+            <div class="input-group">
+
+                <label>New Password</label>
+
+                <input
+                    type="password"
+                    id="resetPassword"
+                    placeholder="Minimum 6 characters"
+                    required>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="resetConfirmPassword"
+                    placeholder="Confirm your password"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="main-button">
+
+                Update Password
+
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+    /* =========================================
+       API
+    ========================================== */
+
+    const API_URL =
+        "http://127.0.0.1:8080/api/auth";
+
+
+    /* =========================================
+       SECTION NAVIGATION
+    ========================================== */
+
+    function showSection(sectionId) {
+
+        document
+            .querySelectorAll(".auth-section")
+            .forEach(section => {
+
+                section.classList.remove("active");
+
+            });
+
+
+        const section =
+            document.getElementById(sectionId);
+
+
+        if (section) {
+
+            section.classList.add("active");
+
+        }
+
+    }
+
+
+    /* =========================================
+       MESSAGE
+    ========================================== */
+
+    function showMessage(
+        elementId,
+        message,
+        success = false
+    ) {
+
+        const element =
+            document.getElementById(elementId);
+
+
+        if (!element) {
+            return;
+        }
+
+
+        element.style.display = "block";
+
+        element.textContent = message;
+
+
+        if (success) {
+
+            element.style.background =
+                "#eefbf4";
+
+            element.style.color =
+                "#16834d";
+
+        } else {
+
+            element.style.background =
+                "#fff0f0";
+
+            element.style.color =
+                "#d93025";
+
+        }
+
+    }
+
+
+    /* =========================================
+       LOGIN
+    ========================================== */
+
+    document
+        .getElementById("loginForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("loginEmail")
+                        .value
+                        .trim();
+
+
+                const password =
+                    document
+                        .getElementById("loginPassword")
+                        .value;
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            API_URL + "/login",
+                            {
+                                method: "POST",
+
+                                credentials: "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    email: email,
+                                    password: password
+                                })
+                            }
+                        );
+
+
+                    const message =
+                        await response.text();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            message ||
+                            "Invalid email or password."
+                        );
+
+                    }
+
+
+                    /* VERIFY SESSION */
+
+                    const sessionResponse =
+                        await fetch(
+                            API_URL + "/me",
+                            {
+                                method: "GET",
+                                credentials: "include"
+                            }
+                        );
+
+
+                    if (!sessionResponse.ok) {
+
+                        throw new Error(
+                            "Login succeeded, but the session could not be created."
+                        );
+
+                    }
+
+
+                    showMessage(
+                        "loginMessage",
+                        "Login successful! Redirecting...",
+                        true
+                    );
+
+
+                    setTimeout(function() {
+
+                        window.location.href =
+                            "index.html";
+
+                    }, 500);
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Login error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "loginMessage",
+                        error.message ||
+                        "Unable to login."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+    /* =========================================
+       REGISTER
+    ========================================== */
+
+    document
+        .getElementById("registerForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document
+                        .getElementById("registerName")
+                        .value
+                        .trim();
+
+
+                const email =
+                    document
+                        .getElementById("registerEmail")
+                        .value
+                        .trim();
+
+
+                const password =
+                    document
+                        .getElementById("registerPassword")
+                        .value;
+
+
+                const confirmPassword =
+                    document
+                        .getElementById("confirmPassword")
+                        .value;
+
+
+                if (password !== confirmPassword) {
+
+                    showMessage(
+                        "registerMessage",
+                        "Passwords do not match."
+                    );
+
+                    return;
+
+                }
+
+
+                if (password.length < 6) {
+
+                    showMessage(
+                        "registerMessage",
+                        "Password must contain at least 6 characters."
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            API_URL + "/register",
+                            {
+                                method: "POST",
+
+                                credentials: "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    name: name,
+
+                                    email: email,
+
+                                    password: password
+
+                                })
+                            }
+                        );
+
+
+                    const message =
+                        await response.text();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            message ||
+                            "Unable to create account."
+                        );
+
+                    }
+
+
+                    showSection(
+                        "loginSection"
+                    );
+
+
+                    showMessage(
+                        "loginMessage",
+                        "Account created successfully. Please sign in.",
+                        true
+                    );
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Registration error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "registerMessage",
+                        error.message ||
+                        "Unable to create account."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+    /* =========================================
+       FORGOT PASSWORD
+    ========================================== */
+
+    document
+        .getElementById("forgotForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("forgotEmail")
+                        .value
+                        .trim();
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            API_URL +
+                            "/forgot-password",
+                            {
+                                method: "POST",
+
+                                credentials: "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    email: email
+                                })
+                            }
+                        );
+
+
+                    const message =
+                        await response.text();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            message ||
+                            "Unable to send reset email."
+                        );
+
+                    }
+
+
+                    showSection(
+                        "emailSentSection"
+                    );
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Forgot password error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "forgotMessage",
+                        error.message ||
+                        "Unable to send reset email."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+    /* =========================================
+       RESET PASSWORD
+    ========================================== */
+
+    document
+        .getElementById("resetForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const password =
+                    document
+                        .getElementById("resetPassword")
+                        .value;
+
+
+                const confirmPassword =
+                    document
+                        .getElementById(
+                            "resetConfirmPassword"
+                        )
+                        .value;
+
+
+                if (password !== confirmPassword) {
+
+                    showMessage(
+                        "resetMessage",
+                        "Passwords do not match."
+                    );
+
+                    return;
+
+                }
+
+
+                if (password.length < 6) {
+
+                    showMessage(
+                        "resetMessage",
+                        "Password must contain at least 6 characters."
+                    );
+
+                    return;
+
+                }
+
+
+                const params =
+                    new URLSearchParams(
+                        window.location.search
+                    );
+
+
+                const token =
+                    params.get("token");
+
+
+                if (!token) {
+
+                    showMessage(
+                        "resetMessage",
+                        "Invalid or missing reset token."
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            API_URL +
+                            "/reset-password",
+                            {
+                                method: "POST",
+
+                                credentials: "include",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+
+                                    token: token,
+
+                                    newPassword: password
+
+                                })
+                            }
+                        );
+
+
+                    const message =
+                        await response.text();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            message ||
+                            "Password reset failed."
+                        );
+
+                    }
+
+
+                    showSection(
+                        "loginSection"
+                    );
+
+
+                    showMessage(
+                        "loginMessage",
+                        "Password updated successfully. Please sign in.",
+                        true
+                    );
+
+                }
+
+
+                catch (error) {
+
+                    console.error(
+                        "Reset password error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "resetMessage",
+                        error.message ||
+                        "Password reset failed."
+                    );
+
+                }
+
+            }
+        );
+
+
+
+    /* =========================================
+       CHECK RESET TOKEN
+    ========================================== */
+
+    const urlParams =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const resetToken =
+        urlParams.get("token");
+
+
+    if (resetToken) {
+
+        showSection(
+            "resetSection"
+        );
+
+    }
+
+</script>
+
+</body>
+
+</html>
